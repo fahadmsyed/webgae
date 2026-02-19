@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lobby — webgae</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header class="site-header">
+      <a href="index.html" class="site-logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="28" height="28" rx="8" fill="#2d6ef7"/>
+          <path d="M7 14h4M9 12v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="19" cy="12.5" r="1.5" fill="white"/>
+          <circle cx="16.5" cy="15" r="1.5" fill="white"/>
+          <circle cx="21.5" cy="15" r="1.5" fill="white"/>
+          <circle cx="19" cy="17.5" r="1.5" fill="white"/>
+          <rect x="4" y="9" width="20" height="11" rx="4" stroke="white" stroke-width="1.5" fill="none"/>
+        </svg>
+        webgae
+      </a>
+    </header>
+
+    <main style="flex:1;display:flex;flex-direction:column;align-items:center;position:relative;">
+
+      <!-- ══ Section 1: Mode Select ══════════════════════════════ -->
+      <section id="section-mode" class="lobby-section active">
+        <p class="lobby-step">Step 1 of 3</p>
+        <div class="stack--3 text-center">
+          <h1 class="heading-2">Choose a mode</h1>
+          <p class="text-muted">How do you want to play?</p>
+        </div>
+        <div class="card-grid card-grid--2" style="max-width:500px">
+          <!-- PvP -->
+          <div class="card card--interactive mode-card" id="btn-pvp">
+            <div class="mode-card__icon">
+              <!-- Two swords crossing SVG -->
+              <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="48" cy="48" r="44" fill="#fff5f5" stroke="#fecaca" stroke-width="2"/>
+                <!-- sword 1 -->
+                <line x1="28" y1="28" x2="68" y2="68" stroke="#f75d2d" stroke-width="5" stroke-linecap="round"/>
+                <polygon points="24,24 32,26 26,32" fill="#f75d2d"/>
+                <rect x="58" y="60" width="14" height="5" rx="2.5" transform="rotate(45 58 60)" fill="#c2410c"/>
+                <!-- sword 2 -->
+                <line x1="68" y1="28" x2="28" y2="68" stroke="#2d6ef7" stroke-width="5" stroke-linecap="round"/>
+                <polygon points="72,24 64,26 70,32" fill="#2d6ef7"/>
+                <rect x="22" y="60" width="14" height="5" rx="2.5" transform="rotate(-45 22 60)" fill="#1d4ed8"/>
+              </svg>
+            </div>
+            <div class="mode-card__title">PvP</div>
+            <div class="mode-card__desc">1v1 — compete against your friend</div>
+          </div>
+          <!-- Co-op -->
+          <div class="card card--interactive mode-card" id="btn-coop">
+            <div class="mode-card__icon">
+              <!-- Two hands / high-five SVG -->
+              <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="48" cy="48" r="44" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="2"/>
+                <!-- Left hand -->
+                <path d="M22 56 Q20 44 28 38 L32 34 Q36 30 40 34 L42 38 L44 32 Q46 26 50 28 L52 30 L54 24 Q56 18 60 20 L62 22 L62 44 L68 40 Q72 38 74 42 L72 56 Q68 64 60 68 L40 68 Q30 68 22 56Z" fill="#22c55e" opacity="0.85"/>
+                <path d="M42 38 L42 54M52 30 L52 54M62 22 L62 44" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="mode-card__title">Co-op</div>
+            <div class="mode-card__desc">Team up and beat AI enemies together</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ Section 2: Game Select ══════════════════════════════ -->
+      <section id="section-game" class="lobby-section">
+        <p class="lobby-step">Step 2 of 3</p>
+        <div class="stack--3 text-center">
+          <h1 class="heading-2">Pick a game</h1>
+          <p class="text-muted" id="game-select-hint">Choose what to play</p>
+        </div>
+        <div class="card-grid card-grid--4" style="width:100%">
+          <!-- Pong -->
+          <div class="card card--interactive game-card" data-game="pong" id="game-pong">
+            <div class="game-card__icon">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="80" height="80" rx="16" fill="#eff6ff"/>
+                <rect x="8" y="22" width="7" height="36" rx="3.5" fill="#2d6ef7"/>
+                <rect x="65" y="22" width="7" height="36" rx="3.5" fill="#f75d2d"/>
+                <circle cx="40" cy="40" r="8" fill="#1a1a1a"/>
+                <line x1="40" y1="0" x2="40" y2="80" stroke="#e0dbd2" stroke-width="1.5" stroke-dasharray="4,4"/>
+              </svg>
+            </div>
+            <div class="game-card__title">Pong</div>
+            <div class="game-card__desc">Classic paddle battle, first to 5 wins</div>
+            <span class="game-card__badge">PvP</span>
+          </div>
+
+          <!-- Snake -->
+          <div class="card card--interactive game-card" data-game="snake" id="game-snake">
+            <div class="game-card__icon">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="80" height="80" rx="16" fill="#eff6ff"/>
+                <!-- Blue snake -->
+                <rect x="8" y="18" width="14" height="14" rx="4" fill="#2d6ef7"/>
+                <rect x="26" y="18" width="14" height="14" rx="4" fill="#2d6ef7" opacity="0.6"/>
+                <rect x="26" y="36" width="14" height="14" rx="4" fill="#2d6ef7" opacity="0.4"/>
+                <!-- Red snake -->
+                <rect x="58" y="48" width="14" height="14" rx="4" fill="#f75d2d"/>
+                <rect x="40" y="48" width="14" height="14" rx="4" fill="#f75d2d" opacity="0.6"/>
+                <rect x="40" y="30" width="14" height="14" rx="4" fill="#f75d2d" opacity="0.4"/>
+                <!-- Apple -->
+                <circle cx="55" cy="25" r="8" fill="#22c55e"/>
+                <line x1="55" y1="17" x2="58" y2="14" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="game-card__title">Snake</div>
+            <div class="game-card__desc">Grow your snake, outlast your rival</div>
+            <span class="game-card__badge">PvP</span>
+          </div>
+
+          <!-- Tic-Tac-Toe -->
+          <div class="card card--interactive game-card" data-game="tictactoe" id="game-tictactoe">
+            <div class="game-card__icon">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="80" height="80" rx="16" fill="#eff6ff"/>
+                <line x1="27" y1="8" x2="27" y2="72" stroke="#e0dbd2" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="53" y1="8" x2="53" y2="72" stroke="#e0dbd2" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="8" y1="27" x2="72" y2="27" stroke="#e0dbd2" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="8" y1="53" x2="72" y2="53" stroke="#e0dbd2" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- X -->
+                <line x1="13" y1="13" x2="21" y2="21" stroke="#2d6ef7" stroke-width="3" stroke-linecap="round"/>
+                <line x1="21" y1="13" x2="13" y2="21" stroke="#2d6ef7" stroke-width="3" stroke-linecap="round"/>
+                <!-- O -->
+                <circle cx="40" cy="17" r="7" stroke="#f75d2d" stroke-width="2.5" fill="none"/>
+                <!-- X -->
+                <line x1="59" y1="13" x2="67" y2="21" stroke="#2d6ef7" stroke-width="3" stroke-linecap="round"/>
+                <line x1="67" y1="13" x2="59" y2="21" stroke="#2d6ef7" stroke-width="3" stroke-linecap="round"/>
+                <!-- X -->
+                <line x1="33" y1="33" x2="47" y2="47" stroke="#2d6ef7" stroke-width="3" stroke-linecap="round"/>
+                <line x1="47" y1="33" x2="33" y2="47" stroke="#2d6ef7" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="game-card__title">Tic-Tac-Toe</div>
+            <div class="game-card__desc">Three in a row wins the match</div>
+            <span class="game-card__badge">PvP</span>
+          </div>
+
+          <!-- Bomberman -->
+          <div class="card card--interactive game-card" data-game="bomberman" id="game-bomberman">
+            <div class="game-card__icon">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="80" height="80" rx="16" fill="#fffbeb"/>
+                <!-- Grid walls -->
+                <rect x="8" y="8" width="14" height="14" rx="2" fill="#e0dbd2"/>
+                <rect x="58" y="8" width="14" height="14" rx="2" fill="#e0dbd2"/>
+                <rect x="8" y="58" width="14" height="14" rx="2" fill="#e0dbd2"/>
+                <rect x="58" y="58" width="14" height="14" rx="2" fill="#e0dbd2"/>
+                <!-- Soft walls -->
+                <rect x="33" y="8" width="14" height="14" rx="2" fill="#f0ede8" stroke="#e0dbd2" stroke-width="1"/>
+                <rect x="8" y="33" width="14" height="14" rx="2" fill="#f0ede8" stroke="#e0dbd2" stroke-width="1"/>
+                <!-- Bomb -->
+                <circle cx="40" cy="44" r="14" fill="#1a1a1a"/>
+                <path d="M40 30 Q46 22 52 24" stroke="#f59e0b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <circle cx="52" cy="23" r="3.5" fill="#f59e0b"/>
+                <!-- Explosion sparks -->
+                <line x1="14" y1="44" x2="26" y2="44" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+                <line x1="54" y1="44" x2="66" y2="44" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+                <line x1="40" y1="58" x2="40" y2="70" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+              </svg>
+            </div>
+            <div class="game-card__title">Bomberman</div>
+            <div class="game-card__desc">Drop bombs, chain explosions</div>
+            <span class="game-card__badge" id="bomber-badge">PvP + Co-op</span>
+          </div>
+        </div>
+        <button class="btn btn--ghost btn--sm" id="btn-back-to-mode">← Change mode</button>
+      </section>
+
+      <!-- ══ Section 3: Create / Join ════════════════════════════ -->
+      <section id="section-join" class="lobby-section">
+        <p class="lobby-step">Step 3 of 3</p>
+        <div class="stack--3 text-center">
+          <h1 class="heading-2" id="join-title">Create or join a room</h1>
+          <p class="text-muted" id="join-game-label">Pong · PvP</p>
+        </div>
+
+        <div class="card" style="width:100%;max-width:420px">
+          <div class="stack--6">
+            <!-- Create room -->
+            <div class="stack--3">
+              <button class="btn btn--primary btn--full" id="btn-create">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M9 3v12M3 9h12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                Create Room
+              </button>
+            </div>
+
+            <div class="divider">or</div>
+
+            <!-- Join room -->
+            <div class="stack--3">
+              <label class="heading-3" for="room-code-input" style="text-align:left">Enter room code</label>
+              <input
+                type="text"
+                id="room-code-input"
+                class="input input--code"
+                maxlength="6"
+                placeholder="ABC123"
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <button class="btn btn--secondary btn--full" id="btn-join">
+                Join Room
+              </button>
+              <p class="text-muted" id="join-error" style="font-size:var(--text-sm);color:var(--color-danger);display:none"></p>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn--ghost btn--sm" id="btn-back-to-game">← Change game</button>
+      </section>
+
+      <!-- ══ Section 4: Waiting / Connecting ══════════════════════ -->
+      <section id="section-waiting" class="lobby-section">
+        <div class="stack--8 text-center" style="align-items:center">
+
+          <!-- Waiting (host) -->
+          <div id="waiting-host" class="stack--6" style="align-items:center">
+            <div class="stack--3 text-center">
+              <h2 class="heading-2">Waiting for Player 2</h2>
+              <p class="text-muted">Share this code with your friend</p>
+            </div>
+            <div class="room-code">
+              <span class="room-code__value" id="display-code">------</span>
+              <button class="room-code__copy" id="btn-copy-code" title="Copy code">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M13 7V5a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="waiting-indicator">
+              <div class="spinner"></div>
+              <span>Waiting for connection…</span>
+            </div>
+          </div>
+
+          <!-- Connecting (guest) -->
+          <div id="waiting-guest" class="stack--6" style="align-items:center;display:none">
+            <h2 class="heading-2">Connecting…</h2>
+            <div class="waiting-indicator">
+              <div class="spinner"></div>
+              <span id="connecting-label">Joining room…</span>
+            </div>
+          </div>
+
+        </div>
+        <button class="btn btn--ghost btn--sm" id="btn-cancel">Cancel</button>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="js/core/eventbus.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/room.js"></script>
+  <script src="js/core/network.js"></script>
+  <script src="js/ui/lobby-ui.js"></script>
+</body>
+</html>

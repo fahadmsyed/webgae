@@ -1,0 +1,114 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Page wrappers */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page--center {
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.container--narrow {
+  max-width: 560px;
+}
+
+.container--wide {
+  max-width: 1200px;
+}
+
+/* Site header */
+.site-header {
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  letter-spacing: -0.02em;
+}
+
+/* Stack and row utilities */
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack--2  { gap: var(--space-2); }
+.stack--3  { gap: var(--space-3); }
+.stack--4  { gap: var(--space-4); }
+.stack--6  { gap: var(--space-6); }
+.stack--8  { gap: var(--space-8); }
+.stack--12 { gap: var(--space-12); }
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.row--2  { gap: var(--space-2); }
+.row--3  { gap: var(--space-3); }
+.row--4  { gap: var(--space-4); }
+.row--6  { gap: var(--space-6); }
+.row--8  { gap: var(--space-8); }
+
+.row--wrap { flex-wrap: wrap; }
+.row--center { justify-content: center; }
+.row--between { justify-content: space-between; }
+
+/* Section */
+.section {
+  padding: var(--space-16) 0;
+}
+
+/* Alignment helpers */
+.text-center { text-align: center; }
+.text-left   { text-align: left; }
+
+/* Display helpers */
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>webgae</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body { overflow: hidden; }
+    #game-wrapper canvas { border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+    #ttt-wrapper {
+      position: fixed;
+      inset: 52px 0 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud__player" id="hud-p1">
+      <div class="hud__score hud__score--p1" id="hud-score-p1">0</div>
+      <div class="hud__label" id="hud-label-p1">Player 1</div>
+    </div>
+    <div class="hud__center">
+      <div class="hud__game-name" id="hud-game-name">Game</div>
+      <div class="hud__status" id="hud-status">Connecting…</div>
+    </div>
+    <div class="hud__player hud__player--right" id="hud-p2">
+      <div class="hud__score hud__score--p2" id="hud-score-p2">0</div>
+      <div class="hud__label" id="hud-label-p2">Player 2</div>
+    </div>
+  </div>
+
+  <!-- Canvas game wrapper -->
+  <div id="game-wrapper">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <!-- Tic-Tac-Toe DOM wrapper (hidden by default) -->
+  <div id="ttt-wrapper" style="display:none">
+    <div id="ttt-board"></div>
+  </div>
+
+  <!-- Modal overlay -->
+  <div id="modal-overlay">
+    <div class="modal">
+      <div class="modal__icon" id="modal-icon"></div>
+      <div class="modal__title" id="modal-title"></div>
+      <div class="modal__body" id="modal-body"></div>
+      <div class="modal__actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Scripts: core first, then UI, then games -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="js/core/eventbus.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/room.js"></script>
+  <script src="js/core/network.js"></script>
+  <script src="js/ui/hud.js"></script>
+  <script src="js/ui/modal.js"></script>
+  <script src="js/games/base-game.js"></script>
+  <script src="js/games/pong.js"></script>
+  <script src="js/games/snake.js"></script>
+  <script src="js/games/tictactoe.js"></script>
+  <script src="js/games/bomberman/map.js"></script>
+  <script src="js/games/bomberman/player.js"></script>
+  <script src="js/games/bomberman/bomb.js"></script>
+  <script src="js/games/bomberman/enemy.js"></script>
+  <script src="js/games/bomberman/bomberman.js"></script>
+  <!-- game-loader must be last -->
+  <script src="js/games/game-loader.js"></script>
+</body>
+</html>
